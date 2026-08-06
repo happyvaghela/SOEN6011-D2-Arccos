@@ -1,7 +1,9 @@
 # arccos(x) Calculator
 
+**Version:** 1.0.0 ([Semantic Versioning](https://semver.org/))
+
 A from-scratch implementation of `arccos(x)` with a Tkinter GUI,
-built for **SOEN 6011 – Software Engineering Processes**, Deliverable 2.
+built for **SOEN 6011 – Software Engineering Processes**, Deliverable 3.
 
 No functions from Python's `math` module (or NumPy/SciPy) are used
 anywhere in the calculation. Square root and arctangent are both
@@ -60,7 +62,7 @@ The application is IDE-independent and can be executed from any terminal with a 
 # Project Structure
 
 ```
-arccos-d2/
+arccos-d3/
 ├── README.md
 ├── LICENSE
 ├── .gitignore
@@ -70,9 +72,12 @@ arccos-d2/
 ├── arccos_core.py
 ├── math_primitives.py
 ├── exceptions.py
+├── version.py
 ├── requirements_v2.md
 ├── test_math_primitives.py
-└── test_arccos_core.py
+├── test_arccos_core.py
+├── test_controller.py
+└── test_exceptions.py
 ```
 
 ### File Descriptions
@@ -85,9 +90,12 @@ arccos-d2/
 | `arccos_core.py` | Implements the arccos(x) algorithm |
 | `math_primitives.py` | Implements square root, arctangent and derives π from scratch |
 | `exceptions.py` | Defines custom exception classes |
+| `version.py` | Single source of truth for the project's version number |
 | `requirements_v2.md` | Updated software requirements document |
-| `test_math_primitives.py` | Unit test scaffold for mathematical primitives |
-| `test_arccos_core.py` | Unit test scaffold for arccos implementation |
+| `test_math_primitives.py` | Unit tests for `custom_sqrt`, `custom_atan`, and `PI` |
+| `test_arccos_core.py` | Unit tests for the `calculate_arccos` algorithm |
+| `test_controller.py` | Unit tests for `ArccosController.submit` |
+| `test_exceptions.py` | Unit tests for `DomainError` and `ConvergenceError` |
 
 ---
 
@@ -193,14 +201,28 @@ Each module has exactly one reason to change, making the project easier to maint
 
 # Testing
 
-The project includes unit test scaffolds for:
+The project includes a full `unittest` suite (67 tests) covering:
 
-- Mathematical primitives
-- arccos(x) implementation
+- Mathematical primitives (`custom_sqrt`, `custom_atan`, `PI`)
+- The `calculate_arccos` algorithm
+- `ArccosController.submit`
+- The custom exception hierarchy
 
-These tests will be fully implemented during Deliverable 3.
+Each test module is organized by the kind of input under test: valid
+inputs, boundary values, values near boundaries, invalid/out-of-domain
+inputs, precision (verified against Python's built-in `math` module as
+a trusted oracle), and exception handling.
 
-The architecture allows the computational core to be tested independently of the GUI.
+Run the suite with:
+
+```bash
+python -m unittest discover
+```
+
+`gui.py` has no automated tests: it requires a live Tk display, and
+the layered architecture (see below) keeps it a thin rendering layer
+with no logic of its own to test, deliberately pushing all testable
+behaviour down into `controller.py` and below.
 
 ---
 
@@ -237,13 +259,21 @@ Instead, all required mathematical functions are implemented manually using nume
 
 # Future Work
 
-Deliverable 3 will include:
+Deliverable 3 completed:
 
-- Complete unit test implementation
-- GUI improvements
-- Static analysis refinements
+- Full unit test implementation (see [Testing](#testing))
+- GUI improvements (accessibility, consistency, feedback)
+- Static analysis refinements (Flake8, Pylint 10.00/10)
 - Additional documentation
-- Software quality evaluation
+- Semantic versioning
+- `pdb` debugging preparation
+- Generative AI tool usage disclosure (see `GAI_DISCLOSURE.md`)
+- UI Design Principle selection (see `UIDP_SELECTION.md`)
+
+Remaining for future deliverables:
+
+- Continuous integration
+- Packaging for distribution
 
 ---
 
