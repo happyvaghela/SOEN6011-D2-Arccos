@@ -201,22 +201,46 @@ Each module has exactly one reason to change, making the project easier to maint
 
 # Testing
 
-The project includes a full `unittest` suite (67 tests) covering:
+The project uses Python's built-in `unittest` framework (PyUnit) and
+includes a full suite of **67 tests**:
 
-- Mathematical primitives (`custom_sqrt`, `custom_atan`, `PI`)
-- The `calculate_arccos` algorithm
-- `ArccosController.submit`
-- The custom exception hierarchy
+| Test file | Tests | Covers |
+|-----------|------:|--------|
+| `test_math_primitives.py` | 29 | `custom_sqrt`, `custom_atan`, `PI` |
+| `test_arccos_core.py` | 16 | The `calculate_arccos` algorithm |
+| `test_controller.py` | 16 | `ArccosController.submit` |
+| `test_exceptions.py` | 6 | `DomainError`, `ConvergenceError` |
+| **Total** | **67** | |
 
 Each test module is organized by the kind of input under test: valid
 inputs, boundary values, values near boundaries, invalid/out-of-domain
 inputs, precision (verified against Python's built-in `math` module as
 a trusted oracle), and exception handling.
 
-Run the suite with:
+## Running the tests
+
+Run the entire suite:
 
 ```bash
 python -m unittest discover
+```
+
+Add `-v` for a verbose, test-by-test listing:
+
+```bash
+python -m unittest discover -v
+```
+
+Run a single test module (e.g. only the `arccos_core` tests):
+
+```bash
+python -m unittest test_arccos_core -v
+```
+
+Run a single test case or method:
+
+```bash
+python -m unittest test_arccos_core.TestCalculateArccos.test_zero -v
 ```
 
 `gui.py` has no automated tests: it requires a live Tk display, and
@@ -232,6 +256,17 @@ The project has been checked using:
 
 - Flake8
 - Pylint
+
+Run them from the project directory:
+
+```bash
+python -m flake8 .
+python -m pylint *.py
+```
+
+(On Windows PowerShell, `*.py` is not expanded by the shell for
+`flake8`, so pass files individually or use `python -m flake8 .`
+to let Flake8 discover files itself.)
 
 The code follows:
 

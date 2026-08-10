@@ -37,11 +37,9 @@ def calculate_arccos(x: float) -> float:
         ConvergenceError: If an underlying primitive fails to
             converge.
     """
-    # NaN is never < -1 or > 1 (every comparison against NaN is
-    # False under IEEE 754), so it would otherwise slip past the
-    # check below undetected and reach the iterative primitives,
-    # which cannot converge on it. ``x != x`` is the standard
-    # dependency-free NaN test: it is True only for NaN.
+    # x != x is the IEEE-754 NaN self-inequality trick, used instead
+    # of math.isnan() to keep math module functions out of the
+    # calculation path entirely.
     if x != x or x < -1 or x > 1:  # pylint: disable=comparison-with-itself
         raise DomainError(x)
 
